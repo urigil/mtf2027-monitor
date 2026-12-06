@@ -1,17 +1,34 @@
 import os
 import requests
-import json
 
 API_KEY = os.environ["HUMANITIX_API_KEY"]
+EVENT_ID = "6b025136f09d24c75532449f"
 
 headers = {
     "x-api-key": API_KEY
 }
 
-url = "https://api.humanitix.com/v1/events/6b025136f09d24c75532449f/orders?page=1"
+page = 1
+total_orders = 0
 
-response = requests.get(url, headers=headers)
+while True:
 
-print("Status:", response.status_code)
+    url = f"https://api.humanitix.com/v1/events/{EVENT_ID}/orders?page={page}"
+
+    response = requests.get(url, headers=headers)
+    response.raise_for_status()
+
+    payload = response.json()
+
+    orders = payload.get("orders", [])
+
+    if not orders:
+        break
+
+    print(f"Page {page}: {len(orders)} orders")
+
+    total_orders += len(orders)
+    page += 1
+
 print()
-print(json.dumps(response.json(), indent=2)[:5000])
+print(f"Total orders: {total_orders}")
