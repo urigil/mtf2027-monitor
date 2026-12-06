@@ -23,4 +23,4 @@ jobs:
         env:
           HUMANITIX_API_KEY: ${{ secrets.HUMANITIX_API_KEY }}
         run: |
-          python src/humanitix_test.py
+          python src/fetch_orders.py
