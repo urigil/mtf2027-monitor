@@ -1,0 +1,26 @@
+name: Test Humanitix
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install requests
+
+      - name: Test API
+        env:
+          HUMANITIX_API_KEY: ${{ secrets.HUMANITIX_API_KEY }}
+        run: |
+          python src/humanitix_test.py
