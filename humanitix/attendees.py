@@ -1,5 +1,4 @@
-from models import Attendee
-
+from .models import Attendee
 
 def parse_attendee(record):
 
