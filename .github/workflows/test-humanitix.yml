@@ -23,7 +23,7 @@ jobs:
         env:
           HUMANITIX_API_KEY: ${{ secrets.HUMANITIX_API_KEY }}
         run: |
-          python src/dump_first_ticket.py
+          python src/download_orders.py
       - name: Upload orders
         uses: actions/upload-artifact@v4
         with:
