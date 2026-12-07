@@ -1,7 +1,12 @@
-from humanitix.attendees import parse_attendee
+from humanitix.api import get_attendees
+from assignment.generator import generate_assignments
+from assignment.sync import sync_assignments
 
-attendees = load_attendees()     # your API call
+attendees = get_attendees()
 
-parsed = [parse_attendee(a) for a in attendees]
+assignments = generate_assignments(
+    attendees,
+    ALL_CLASSES
+)
 
-print(f"Loaded {len(parsed)} attendees")
+sync_assignments(assignments)
